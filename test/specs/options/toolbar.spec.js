@@ -45,6 +45,27 @@ describe('toolbar (option)', () => {
     });
   });
 
+  it('should name the toolbar buttons', (done) => {
+    const image = window.createImage();
+    const viewer = new Viewer(image, {
+      inline: true,
+      toolbar: {
+        prev: true,
+        zoomIn: true,
+        download() {},
+      },
+
+      ready() {
+        const labels = Array.from(viewer.toolbar.querySelectorAll('[role="button"]'))
+          .map((item) => item.getAttribute('aria-label'));
+
+        expect(labels).to.deep.equal(['Previous', 'Zoom in', 'Download']);
+        expect(viewer.toolbar.firstElementChild.getAttribute('role')).to.equal('group');
+        done();
+      },
+    });
+  });
+
   it('should customize toolbar buttons', (done) => {
     const image = window.createImage();
     let clicked = false;

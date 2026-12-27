@@ -159,7 +159,7 @@ export default {
 
       if (activeItem) {
         addClass(activeItem, CLASS_ACTIVE);
-        activeItem.setAttribute('aria-selected', true);
+        activeItem.setAttribute('aria-current', true);
       }
     }
 

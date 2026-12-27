@@ -302,11 +302,11 @@ export default {
 
     if (activeItem) {
       removeClass(activeItem, CLASS_ACTIVE);
-      activeItem.removeAttribute('aria-selected');
+      activeItem.removeAttribute('aria-current');
     }
 
     addClass(item, CLASS_ACTIVE);
-    item.setAttribute('aria-selected', true);
+    item.setAttribute('aria-current', true);
 
     if (options.focus) {
       item.focus();
@@ -1113,6 +1113,7 @@ export default {
     this.fulled = true;
     this.open();
     addClass(this.button, CLASS_FULLSCREEN_EXIT);
+    this.button.setAttribute('aria-label', 'Exit full screen');
 
     removeClass(list, CLASS_TRANSITION);
 
@@ -1162,6 +1163,7 @@ export default {
     this.fulled = false;
     this.close();
     removeClass(this.button, CLASS_FULLSCREEN_EXIT);
+    this.button.setAttribute('aria-label', 'Full screen');
 
     removeClass(list, CLASS_TRANSITION);
 
@@ -1334,7 +1336,7 @@ export default {
               // Reactivate the current viewing item after reset the list.
               if (activeItem) {
                 addClass(activeItem, CLASS_ACTIVE);
-                activeItem.setAttribute('aria-selected', true);
+                activeItem.setAttribute('aria-current', true);
               }
             }
           }
