@@ -259,6 +259,8 @@ export default {
       // Enter
       case 13:
         if (this.viewer.contains(event.target)) {
+          // Prevent the same key press from activating the element which gets the focus back.
+          event.preventDefault();
           this.click(event);
         }
 

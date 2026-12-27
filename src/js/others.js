@@ -124,7 +124,11 @@ export default {
 
   hidden() {
     const { element, options, viewer } = this;
-    const { activeElement } = viewer.ownerDocument;
+    const { activeElement, body } = viewer.ownerDocument;
+    const { previousActiveElement } = this;
+    const restoreFocus = options.focus && (
+      !activeElement || activeElement === body || viewer.contains(activeElement)
+    );
 
     // Avoid keeping focus inside the dialog before setting `aria-hidden`.
     if (activeElement && viewer.contains(activeElement) && isFunction(activeElement.blur)) {
@@ -148,6 +152,11 @@ export default {
     this.viewed = false;
     this.isShown = false;
     this.hiding = false;
+    this.previousActiveElement = null;
+
+    if (restoreFocus && previousActiveElement && isFunction(previousActiveElement.focus)) {
+      previousActiveElement.focus({ preventScroll: true });
+    }
 
     if (!this.destroyed) {
       if (isFunction(options.hidden)) {

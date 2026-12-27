@@ -397,7 +397,7 @@ Enable keyboard support.
 - Type: `Boolean`
 - Default: `true`
 
-Focus the active item in the navbar when initialized.
+Focus the active item in the navbar when initialized, and restore the focus to the previously focused element when the viewer is hidden.
 
 > Requires the `keyboard` option set to `true`.
 

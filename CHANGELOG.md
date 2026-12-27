@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Preserve the active image state when updating its source in the background (#672).
+- Restore the focus to the previously focused element when the viewer is hidden.
 
 ## 1.15.2 (Oct 1, 2026)
 

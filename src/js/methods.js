@@ -100,10 +100,19 @@ export default {
       this.transitioning.abort();
     }
 
+    const { viewer } = this;
+
+    if (options.focus) {
+      const { activeElement } = viewer.ownerDocument;
+
+      // Keep the initial element when showing again before the viewer is hidden.
+      if (!viewer.contains(activeElement)) {
+        this.previousActiveElement = activeElement;
+      }
+    }
+
     this.showing = true;
     this.open();
-
-    const { viewer } = this;
 
     removeClass(viewer, CLASS_HIDE);
     viewer.setAttribute('role', 'dialog');
