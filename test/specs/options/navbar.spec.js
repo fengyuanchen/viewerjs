@@ -335,4 +335,25 @@ describe('navbar (option)', () => {
       },
     });
   });
+
+  it('should mark the active item as current', (done) => {
+    const imageList = window.createImageList();
+    const viewer = new Viewer(imageList, {
+      viewed(event) {
+        const items = viewer.navbar.querySelectorAll('[aria-current="true"]');
+
+        expect(items.length).to.equal(1);
+        expect(items[0]).to.equal(viewer.getItem(event.detail.index));
+
+        if (event.detail.index === 0) {
+          viewer.next();
+        } else {
+          viewer.hide(true);
+          done();
+        }
+      },
+    });
+
+    viewer.show();
+  });
 });

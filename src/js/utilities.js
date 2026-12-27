@@ -328,6 +328,17 @@ export function hyphenate(value) {
 }
 
 /**
+ * Get the accessible name of a toolbar button.
+ * @param {string} name - The hyphenated button name, e.g. `zoom-in`.
+ * @returns {string} The accessible name, e.g. `Zoom in`.
+ */
+export function getButtonLabel(name) {
+  const label = name === 'prev' ? 'previous' : name.replace(/-/g, ' ');
+
+  return label.charAt(0).toUpperCase() + label.slice(1);
+}
+
+/**
  * Get data from the given element.
  * @param {Element} element - The target element.
  * @param {string} name - The data key to get.

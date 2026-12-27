@@ -3,6 +3,8 @@
 ## Unreleased
 
 - Preserve the active image state when updating its source in the background (#672).
+- Add accessible names to the toolbar buttons and the top-right button.
+- Use `aria-current` instead of `aria-selected` on the active item in the navbar.
 
 ## 1.15.2 (Oct 1, 2026)
 

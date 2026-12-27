@@ -29,6 +29,7 @@ import {
   assign,
   dispatchEvent,
   forEach,
+  getButtonLabel,
   getData,
   getResponsiveClass,
   hyphenate,
@@ -373,6 +374,8 @@ class Viewer {
         addClass(toolbar, getResponsiveClass(options.toolbar));
       }
 
+      // The items are buttons, not list items.
+      list.setAttribute('role', 'group');
       toolbar.removeAttribute('aria-hidden');
       addClass(toolbar, `${NAMESPACE}-toolbar-${toolbarPosition}`);
 
@@ -413,6 +416,7 @@ class Viewer {
         }
 
         item.setAttribute('role', 'button');
+        item.setAttribute('aria-label', getButtonLabel(name));
         addClass(item, `${NAMESPACE}-${name}`);
 
         if (!isFunction(click)) {
@@ -455,6 +459,7 @@ class Viewer {
 
     if (options.inline) {
       addClass(button, CLASS_FULLSCREEN);
+      button.setAttribute('aria-label', 'Full screen');
       setStyle(viewer, {
         zIndex: options.zIndexInline,
       });
@@ -468,6 +473,7 @@ class Viewer {
       parent.insertBefore(viewer, element.nextSibling);
     } else {
       addClass(button, CLASS_CLOSE);
+      button.setAttribute('aria-label', 'Close');
       addClass(viewer, CLASS_FIXED);
       addClass(viewer, CLASS_FADE);
       addClass(viewer, CLASS_HIDE);

@@ -8,6 +8,7 @@ describe('button (option)', () => {
         expect(window.getComputedStyle(button).display).to.not.equal('none');
         expect(button.hasAttribute('aria-hidden')).to.false;
         expect(button.className).to.include('viewer-close');
+        expect(button.getAttribute('aria-label')).to.equal('Close');
         button.click();
       },
 
@@ -49,8 +50,10 @@ describe('button (option)', () => {
         expect(button.className).to.include('viewer-fullscreen');
         expect(button.className).to.not.include('viewer-fullscreen-exit');
         expect(viewer.fulled).to.be.false;
+        expect(button.getAttribute('aria-label')).to.equal('Full screen');
         viewer.button.click();
         expect(button.className).to.include('viewer-fullscreen-exit');
+        expect(button.getAttribute('aria-label')).to.equal('Exit full screen');
         expect(viewer.fulled).to.be.true;
         viewer.exit();
         done();
