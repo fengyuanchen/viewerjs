@@ -90,6 +90,7 @@ class Viewer {
     this.zoomable = false;
     this.zooming = false;
     this.pointerMoved = false;
+    this.previousActiveElement = null;
     this.id = getUniqueID();
     this.init();
   }
